@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Driver App</h2>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script>
+    const socket = io("http://localhost:3030");
+
+    const driverId = 1769591341532; // use real driver id
+    const rideId = 1769591375263;   // use real ride id
+
+    // send location every 2 seconds
+    setInterval(() => {
+      const location = {
+        driverId,
+        rideId,
+        lat: (Math.random() * 0.01 + 20.296).toFixed(6),
+        lng: (Math.random() * 0.01 + 85.824).toFixed(6),
+      };
+
+      socket.emit("location:update", location);
+      console.log("Sent location:", location);
+    }, 2000);
+  </script>
+</body>
+</html>
